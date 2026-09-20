@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@300;400;500&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* --- Ghalion palette (Remal desert system + Ghalion gold) --- */
+  --color-sand:        #c8b9a6;
+  --color-sand-light:  #eae3d2;
+  --color-offwhite:    #f4efe3;
+  --color-paper:       #f4f1ea;
+  --color-paper-warm:  #faf9f6;
+  --color-ink:         #111111;
+  --color-void:        #000000;
+  --color-gold:        #c9a24d;
+  --color-gold-light:  #e3c178;
+  --color-gold-deep:   #9a7730;
+  --color-ember:       #c43232;
+  --color-oasis:       #2e5a44;
+  --color-dusk:        #6b5d4d;
+
+  --font-sans:   "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif:  "Playfair Display", Georgia, serif;
+  --font-mono:   "JetBrains Mono", ui-monospace, monospace;
+  --font-arabic: "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-arabic-serif: "Amiri", "Noto Kufi Arabic", Georgia, serif;
+
+  --ease-desert: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+  --nav-h: 76px;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+html {
+  scroll-behavior: auto; /* Lenis drives this */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Arabic typography swap */
+html[dir="rtl"] body { font-family: var(--font-arabic); }
+html[dir="rtl"] .font-serif { font-family: var(--font-arabic-serif); }
+html[dir="rtl"] .tracking-display,
+html[dir="rtl"] .tracking-micro { letter-spacing: 0 !important; }
+
+/* Japanese / Greek keep the sans stack but need looser leading */
+html[lang="ja"] body { font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", var(--font-sans); }
+
+img { max-width: 100%; display: block; }
+
+::selection { background: var(--color-gold); color: #000; }
+
+/* --- scrollbar --- */
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: #0b0b0b; }
+::-webkit-scrollbar-thumb { background: #3a3229; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold-deep); }
+
+/* --- utility layer --- */
+@layer utilities {
+  .tracking-display { letter-spacing: 0.02em; }
+  .tracking-micro   { letter-spacing: 0.28em; }
+  .tracking-wide-sm { letter-spacing: 0.14em; }
+
+  .paper {
+    background-color: var(--color-offwhite);
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(201,162,77,.10), transparent 55%),
+      radial-gradient(ellipse at 85% 100%, rgba(200,185,166,.30), transparent 55%);
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute; inset: 0;
+    pointer-events: none;
+    opacity: .32;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  }
+
+  .grain-dark::after { mix-blend-mode: overlay; opacity: .18; }
+
+  .edge-fade-b { -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent); mask-image: linear-gradient(to bottom, #000 60%, transparent); }
+
+  .text-gold-grad {
+    background: linear-gradient(100deg, var(--color-gold-deep), var(--color-gold-light) 45%, var(--color-gold) 70%, var(--color-gold-light));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+
+  .hairline { box-shadow: inset 0 0 0 1px rgba(200,185,166,.28); }
+  .hairline-dark { box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); }
+
+  .will-anim { will-change: transform, opacity; }
+}
+
+/* --- keyframes --- */
+@keyframes ghalion-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+@keyframes ghalion-twinkle { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
+@keyframes ghalion-shimmer { 0% { background-position: -200% 0 } 100% { background-position: 200% 0 } }
+@keyframes ghalion-marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+@keyframes ghalion-marquee-rtl { from { transform: translateX(0) } to { transform: translateX(50%) } }
+@keyframes ghalion-ember { 0% { transform: translateY(0) scale(1); opacity: 0 } 12% { opacity: .9 } 100% { transform: translateY(-160px) scale(.3); opacity: 0 } }
+
+.anim-float { animation: ghalion-float 6s ease-in-out infinite; }
+.anim-marquee { animation: ghalion-marquee 38s linear infinite; }
+html[dir="rtl"] .anim-marquee { animation-name: ghalion-marquee-rtl; }
+
+/* --- custom cursor --- */
+@media (hover: hover) and (pointer: fine) {
+  .cursor-host, .cursor-host * { cursor: none !important; }
+}
+
+/* --- reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .cursor-host, .cursor-host * { cursor: auto !important; }
+}
