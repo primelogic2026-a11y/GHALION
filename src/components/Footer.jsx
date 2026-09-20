@@ -1,5 +1,5 @@
 import { Phone, Mail, ArrowUp } from 'lucide-react'
-import { Instagram, Facebook, WhatsApp } from './ui/BrandIcons'
+import { Instagram, WhatsApp } from './ui/BrandIcons'
 import { useI18n, LOCALES, LANG_CODES } from '../i18n'
 import { SITE } from '../data/site'
 import { navigate } from '../lib/router'
@@ -30,7 +30,6 @@ export default function Footer({ onScrollTo, route = 'home' }) {
 
   const socials = [
     SITE.instagram && { href: SITE.instagram, Icon: Instagram, label: 'Instagram' },
-    SITE.facebook && { href: SITE.facebook, Icon: Facebook, label: 'Facebook' },
     SITE.whatsapp && { href: `https://wa.me/${SITE.whatsapp}`, Icon: WhatsApp, label: 'WhatsApp' },
   ].filter(Boolean)
 

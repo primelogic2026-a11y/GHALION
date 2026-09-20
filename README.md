@@ -14,7 +14,6 @@ Built with React 19 + Vite + Tailwind v4 + Framer Motion + Lenis.
 | الحقل | دلوقتي | لازم يبقى |
 |---|---|---|
 | `bookingFormUrl` | رابط وهمي | لينك **viewform** بتاع فورم جوجل |
-| `facebook` | رابط وهمي | صفحة الفيسبوك الحقيقية |
 | `location.lat` / `.lng` | `29.1950, 30.3600` | الإحداثيات الدقيقة للكامب |
 | `location.mapsUrl` | بحث جوجل | اللينك المختصر من خرائط جوجل |
 

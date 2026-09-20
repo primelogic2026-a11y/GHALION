@@ -24,7 +24,6 @@ export const SITE = {
   // Plain profile URL on purpose — Instagram's share links carry an `?stkn=`
   // token tied to the sender's session, which does not belong in the source.
   instagram: 'https://www.instagram.com/ghalioncamp',
-  facebook:  'https://www.facebook.com/ghalioncamp',    // PLACEHOLDER
   tiktok:    '',
 
   /* ── Location ─────────────────────────────────────────────────────────── */
