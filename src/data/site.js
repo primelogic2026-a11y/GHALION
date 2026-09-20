@@ -14,14 +14,16 @@ export const SITE = {
   // International form, no leading + — used by every wa.me link.
   whatsapp: '201559477719',
   phone: '+20 155 947 7719',
-  email: 'hello@ghalioncamp.com', // PLACEHOLDER
+  email: 'aminhakim4@icloud.com',
 
   /* ── Booking ──────────────────────────────────────────────────────────── */
   // PLACEHOLDER — paste the public "viewform" link of the Google Form
   bookingFormUrl: 'https://docs.google.com/forms/d/e/PLACEHOLDER/viewform',
 
   /* ── Social ───────────────────────────────────────────────────────────── */
-  instagram: 'https://www.instagram.com/ghalioncamp',   // PLACEHOLDER
+  // Plain profile URL on purpose — Instagram's share links carry an `?stkn=`
+  // token tied to the sender's session, which does not belong in the source.
+  instagram: 'https://www.instagram.com/ghalioncamp',
   facebook:  'https://www.facebook.com/ghalioncamp',    // PLACEHOLDER
   tiktok:    '',
 
